@@ -1,6 +1,6 @@
 {
   "title": "나의 진열대",
-  "updated": "2026-12-27T18:43:02.435Z",
+  "updated": "2026-12-27T21:14:25.235Z",
   "types": [
     "영화",
     "드라마",
@@ -51,7 +51,7 @@
       "title": "신인감독 김연경 2",
       "type": "예능",
       "creator": "정윤정",
-      "watching": true,
+      "watching": false,
       "planned": false,
       "platforms": [
         "웨이브"
@@ -59,7 +59,7 @@
       "rating": "★★★★★",
       "cover": "https://image.tmdb.org/t/p/w500/osxdRGG2YqSivZjjZXwHfOjadfK.jpg",
       "start": "2026-10-11",
-      "finished": null,
+      "finished": "2026-12-27",
       "tone": "#833b32",
       "colorVersion": 3
     },
