@@ -1,6 +1,6 @@
 {
   "title": "나의 진열대",
-  "updated": "2026-12-28T03:57:33.896Z",
+  "updated": "2026-12-28T06:27:19.718Z",
   "types": [
     "영화",
     "드라마",
@@ -213,7 +213,7 @@
       "title": "천천히 강렬하게",
       "type": "드라마",
       "creator": "노희경, 이윤정",
-      "watching": true,
+      "watching": false,
       "planned": false,
       "platforms": [
         "넷플릭스"
@@ -221,7 +221,7 @@
       "rating": "★★★★★",
       "cover": "https://image.tmdb.org/t/p/w500/5SzLNVXBqpukDEwYkkocXZy8dd.jpg",
       "start": "2026-12-24",
-      "finished": null,
+      "finished": "2026-12-27",
       "tone": "#cf925e",
       "colorVersion": 3
     }
