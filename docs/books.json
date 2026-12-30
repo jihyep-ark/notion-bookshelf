@@ -1,6 +1,6 @@
 {
   "title": "나의 책장",
-  "updated": "2026-12-30T03:53:53.992Z",
+  "updated": "2026-12-30T03:55:47.379Z",
   "types": [
     "소설",
     "시",
@@ -331,17 +331,17 @@
       "title": "나는 왜 네 말이 힘들까",
       "author": "박재연",
       "type": "자기계발",
-      "reading": true,
+      "reading": false,
       "planned": false,
       "platforms": [
         "밀리"
       ],
-      "finished": null,
+      "finished": "2026-12-29",
       "rating": "★★★★★",
       "cover": "https://image.yes24.com/goods/194171309/L",
       "pages": 416,
       "start": "2026-11-18",
-      "end": null,
+      "end": "2026-12-29",
       "color": "#d4ac9b",
       "tone": "#d4ac9b",
       "colorVersion": 3,
