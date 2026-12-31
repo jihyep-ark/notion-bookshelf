@@ -1,6 +1,6 @@
 {
   "title": "나의 책장",
-  "updated": "2026-12-31T15:48:56.420Z",
+  "updated": "2026-12-31T18:46:44.477Z",
   "types": [
     "소설",
     "시",
@@ -1779,6 +1779,35 @@
       "aladinTried": false,
       "aladinV": null,
       "isbn": "9791175770478"
+    },
+    {
+      "id": "4471d642-b35c-804f-98a5-e75ae368ff9b",
+      "url": "https://app.notion.com/p/4471d642b35c804f98a5e75ae368ff9b",
+      "title": "데일리 필로소피",
+      "author": "라이언 홀리데이,스티븐 핸슬먼",
+      "type": "인문",
+      "reading": true,
+      "planned": false,
+      "platforms": [],
+      "finished": null,
+      "rating": "",
+      "cover": "https://image.yes24.com/goods/202700967/L",
+      "pages": 448,
+      "start": "2026-12-31",
+      "end": null,
+      "color": "#dbc8dd",
+      "tone": "#dbc8dd",
+      "colorVersion": 3,
+      "height": 210,
+      "depth": 30,
+      "link": "https://www.yes24.com/product/goods/202700967",
+      "spine": "https://image.yes24.com/goods/202700967/SIDE/L",
+      "spineRatio": 0.1375,
+      "spineHash": "6536af7eafcbde07a387ff6071b77be6ae573a7d",
+      "pagesChecked": true,
+      "aladinTried": false,
+      "aladinV": null,
+      "isbn": "9791130683973"
     }
   ]
 }
