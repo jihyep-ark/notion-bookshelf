@@ -1,6 +1,6 @@
 {
   "title": "나의 진열대",
-  "updated": "2026-12-31T03:53:05.561Z",
+  "updated": "2026-12-31T06:09:29.169Z",
   "types": [
     "영화",
     "드라마",
@@ -224,6 +224,38 @@
       "finished": "2026-12-27",
       "tone": "#cf925e",
       "colorVersion": 3
+    },
+    {
+      "id": "4471d642-b35c-80f0-a95d-e7ba072f9129",
+      "url": "https://app.notion.com/p/Maybe-Happy-Ending-4471d642b35c80f0a95de7ba072f9129",
+      "title": "Maybe Happy Ending",
+      "type": "공연",
+      "creator": "",
+      "watching": false,
+      "planned": false,
+      "platforms": [],
+      "rating": "★★★☆☆",
+      "cover": null,
+      "start": "2026-12-30",
+      "finished": "2026-12-30",
+      "tone": null,
+      "colorVersion": null
+    },
+    {
+      "id": "4471d642-b35c-8077-8cf1-d500ccb7f58e",
+      "url": "https://app.notion.com/p/The-Nut-Cracker-4471d642b35c80778cf1d500ccb7f58e",
+      "title": "The Nut Cracker",
+      "type": "공연",
+      "creator": "",
+      "watching": false,
+      "planned": false,
+      "platforms": [],
+      "rating": "★☆☆☆☆",
+      "cover": null,
+      "start": "2026-12-11",
+      "finished": "2026-12-11",
+      "tone": null,
+      "colorVersion": null
     }
   ]
 }
