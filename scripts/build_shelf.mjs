@@ -25,7 +25,10 @@ async function checkSpine(url, headers, why = () => {}) {
 }
 
 const schema = await getSchema(dbId);
-const rows = await queryAll(dbId, bookTypeFilter(schema));
+// 장르가 아직 비어 있는 책(읽고 싶은 책 등)도 같이 가져옴
+const filter = bookTypeFilter(schema);
+if (filter) filter.or.push({ property: P.type, [schema.props[P.type].type]: { is_empty: true } });
+const rows = await queryAll(dbId, filter);
 rows.sort((a, b) => a.created_time.localeCompare(b.created_time));
 
 const books = [];
@@ -45,6 +48,9 @@ for (const page of rows) {
     type: config.bookTypes.find((t) => genres.includes(t)) || genres[0] || "",
     reading: status === config.readingStatus,
     planned,
+    done: status === "완료",
+    quote: read(page, P.quote || "인용") || "", // what i read 페이지의 인용구 (한 줄에 하나)
+    readPages: read(page, P.readPages || "읽은 쪽") ?? null, // 지금까지 읽은 쪽
     platforms: [read(page, P.platform)].flat().filter(Boolean), // 밀리 등 볼 수 있는 곳
     // 감상 종료일 (범위가 아니면 시작일 = 끝낸 날)
     finished: status === config.readingStatus || planned ? null : (read(page, P.date)?.end || read(page, P.date)?.start || null),
