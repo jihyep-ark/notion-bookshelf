@@ -28,11 +28,6 @@
     "잡지"
   ],
   "mediaTypes": {
-    "영화": "movie",
-    "드라마": "tv",
-    "예능": "tv",
-    "애니메이션": "any",
-    "공연": "stage"
   },
   "shelfStatuses": [
     "완료",
