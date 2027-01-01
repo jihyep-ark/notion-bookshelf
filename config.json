@@ -1,28 +1,31 @@
 {
   "properties": {
-    "type": "장르",
+    "type": "Genre",
     "cover": "표지",
     "isbn": "ISBN",
-    "author": "창작자",
+    "author": "Writer",
     "pages": "쪽수",
     "status": "진행상태",
     "rating": "평점",
-    "date": "감상일",
+    "date": "Date",
     "query": "검색어",
     "platform": "플랫폼"
   },
   "bookTypes": [
     "소설",
-    "시",
     "에세이",
     "인문",
+    "철학",
     "역사",
     "사회과학",
     "과학",
     "예술",
+    "건축",
     "자기계발",
     "경제경영",
-    "실용"
+    "만화",
+    "웹소설",
+    "잡지"
   ],
   "mediaTypes": {
     "영화": "movie",
@@ -36,7 +39,7 @@
     "감상 중"
   ],
   "readingStatus": "감상 중",
-  "setPageCover": true,
+  "setPageCover": false,
   "shelfTitle": "나의 책장",
   "realSpines": true,
   "plannedStatus": "예정"
