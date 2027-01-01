@@ -1,6 +1,6 @@
 {
   "title": "나의 책장",
-  "updated": "2027-01-01T14:39:30.685Z",
+  "updated": "2027-01-01T15:49:25.589Z",
   "types": [
     "소설",
     "에세이",
@@ -971,11 +971,11 @@
       "depth": 35,
       "link": "https://www.yes24.com/product/goods/23030284",
       "spine": null,
-      "spineRatio": 0.1375,
-      "spineHash": "5f934d435614887911eb71d7e2b5b64cdef7abf2",
+      "spineRatio": 0.137,
+      "spineHash": "bdbde4a95aa4bb01ae3c00d33e14ae3871e76a0c",
       "pagesChecked": true,
-      "aladinTried": false,
-      "aladinV": null,
+      "aladinTried": true,
+      "aladinV": 2,
       "isbn": "9788934972464"
     },
     {
@@ -2411,11 +2411,11 @@
       "depth": 35,
       "link": "https://www.yes24.com/product/goods/23030284",
       "spine": null,
-      "spineRatio": 0.1375,
-      "spineHash": "5f934d435614887911eb71d7e2b5b64cdef7abf2",
+      "spineRatio": 0.137,
+      "spineHash": "bdbde4a95aa4bb01ae3c00d33e14ae3871e76a0c",
       "pagesChecked": true,
-      "aladinTried": false,
-      "aladinV": null,
+      "aladinTried": true,
+      "aladinV": 2,
       "isbn": "9788934972464"
     },
     {
