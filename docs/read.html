@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>what i read</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --bg: #fff; --ink: #1a1a1a; --muted: #9b9b9b; --faint: #c4c4c4; --line: #ececec; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #191919; --ink: #ececec; --muted: #8f8f8f; --faint: #5c5c5c; --line: #2f2f2f; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  body { padding: 28px 28px 24px; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 38px; line-height: 1.15; font-weight: 800; letter-spacing: -.05em; margin: 0; }
+  .in { margin: 6px 0 32px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  section { border-top: 1px solid var(--ink); padding-top: 16px; min-width: 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; height: 20px; }
+  h2 { margin: 0; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .tools { display: flex; gap: 6px; }
+  .tools a, .tools button, .nav { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none;
+    color: var(--faint); cursor: pointer; font: 400 20px/1 inherit; }
+  .tools svg, .nav svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tools a:hover, .tools button:hover, .nav:hover:not(:disabled) { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; border-radius: 2px; }
+  .empty { color: var(--faint); font-size: 13px; line-height: 1.6; margin: 20px 0 0; word-break: keep-all; }
+
+  #quote { margin-bottom: 44px; }
+  blockquote { margin: 16px 0 24px; font-size: 16px; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; white-space: pre-line; }
+  cite { font-style: normal; font-size: 12.5px; color: var(--muted); } cite b { font-weight: 600; color: var(--ink); opacity: .75; }
+
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  #now { display: flex; flex-direction: column; }
+  .dots { display: flex; justify-content: center; gap: 6px; height: 5px; margin: 22px 0 28px; }
+  .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--line); } .dots i.on { background: var(--ink); }
+  .stage { display: flex; align-items: center; justify-content: space-between; }
+  .nav { flex: none; } .nav:disabled { opacity: .4; cursor: default; }
+  .cover { display: block; width: 100px; border-radius: 2px 5px 5px 2px; overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,.16); background: var(--line); }
+  .cover img { display: block; width: 100%; }
+  .cover span { display: flex; align-items: center; justify-content: center; aspect-ratio: 2/3; padding: 10px; font-size: 12px; font-weight: 700; text-align: center; word-break: keep-all; }
+  .what { text-align: center; margin: 24px 0 26px; } .what b { display: block; font-size: 15px; line-height: 1.35; word-break: keep-all; }
+  .what span { display: block; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .bar { height: 4px; background: var(--line); } .bar i { display: block; height: 100%; background: var(--ink); }
+  .under { display: flex; justify-content: space-between; margin-top: 7px; font-size: 12px; color: var(--muted); }
+
+  .list { height: 340px; margin: 6px 0 0; padding: 0 0 28px; list-style: none; overflow-y: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
+  .list::-webkit-scrollbar { display: none; }
+  .list li { border-bottom: 1px solid var(--line); } .list a { display: block; padding: 14px 0 13px; }
+  .list b { display: block; font-size: 14.5px; line-height: 1.35; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; }
+  .list span { display: block; margin-top: 5px; font-size: 12px; color: var(--muted); }
+  .list a:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+  .goal { display: flex; align-items: baseline; justify-content: space-between; margin: 20px 0 10px; font-size: 13px; color: var(--muted); }
+  .goal b { font-size: 32px; line-height: 1; font-weight: 800; color: var(--ink); margin-right: 4px; letter-spacing: -.03em; }
+  dl { margin: 26px 0 0; } dt { font-size: 12px; color: var(--muted); } dd { margin: 5px 0 22px; font-size: 12.5px; color: var(--muted); }
+  dd b { font-size: 17px; font-weight: 800; color: var(--ink); }
+
+  @media (max-width: 600px) {
+    body { padding: 20px 14px 16px; } h1 { font-size: 30px; } .in { margin-bottom: 24px; }
+    .cols { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  }
+</style>
+</head>
+<body>
+<h1 id="title"></h1>
+<p class="in" id="in"></p>
+<section id="quote"></section>
+<div class="cols"><section id="now"></section><section id="wish"></section><section id="year"></section></div>
+<script>
+// ▼ 바꾸고 싶으면 여기만 고치면 됨
+const TITLE = "what i read"; // 맨 위 제목
+const GOAL = 30;             // 올해 목표 권수
+const NOTION = "https://app.notion.com/p/1db6fdbf96fe80bdb7d9d0228e1399f0"; // + 누르면 열리는 노션 list
+
+const $ = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter((k) => k != null)); return e; };
+const at = (id) => document.getElementById(id);
+const svg = (d) => { const t = document.createElement("template"); t.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`; return t.content; };
+const PLUS = "M8 2v12M2 8h12", NEXT = "M5 2 2 5l3 3M2 5h8a4 4 0 0 1 0 8H7", LEFT = "M10 3 5 8l5 5", RIGHT = "m6 3 5 5-5 5";
+const link = (el, url) => { el.href = url || NOTION; el.target = "_blank"; el.rel = "noopener"; return el; };
+const btn = (cls, d, label, fn) => { const b = $("button", cls, svg(d)); b.type = "button"; b.setAttribute("aria-label", label); b.onclick = fn; return b; };
+function head(name, add, ...more) {
+  const tools = $("div", "tools");
+  if (add) { const a = link($("a", "", svg(PLUS))); a.setAttribute("aria-label", "노션에서 추가"); tools.append(a); }
+  tools.append(...more);
+  return $("div", "head", $("h2", "", name), tools);
+}
+function most(list) {
+  const m = new Map(); for (const x of list) if (x) m.set(x, (m.get(x) || 0) + 1);
+  return [...m].sort((a, b) => b[1] - a[1])[0];
+}
+
+// 인용: 한 줄에 하나. 끝에 117p / p.117 / (117p) 를 쓰면 쪽수로 표시
+function quotesOf(b) {
+  return (b.quote || "").split(/\n+/).map((s) => s.trim()).filter(Boolean).map((s) => {
+    const m = s.match(/^(.+?)[\s(]+(?:(\d+)\s?(?:p|쪽)|p\.?\s?(\d+))\.?\)?$/i);
+    return { book: b, text: m ? m[1].trim() : s, page: m ? m[2] || m[3] : "" };
+  });
+}
+function drawQuote(all, i) {
+  const q = all[i];
+  const next = all.length > 1 ? [btn("", NEXT, "다른 문장 보기", () => drawQuote(all, (i + 1) % all.length))] : [];
+  at("quote").replaceChildren(head("quote", true, ...next));
+  if (!q) return at("quote").append($("p", "empty", "노션 list의 ‘인용’ 칸에 문장을 적으면 여기에 보여요"));
+  at("quote").append($("blockquote", "", q.text),
+    link($("a", "", $("cite", "", $("b", "", q.book.title), [q.book.author, q.page && q.page + "p"].filter(Boolean).map((x) => " · " + x).join(""))), q.book.url));
+}
+
+function drawNow(books, i) {
+  const b = books[i], box = at("now");
+  box.replaceChildren(head("reading now", true));
+  if (!b) return box.append($("p", "empty", "진행상태를 ‘감상 중’으로 바꾼 책이 여기에 보여요"));
+  const dots = $("div", "dots");
+  if (books.length > 1) books.forEach((_, k) => dots.append($("i", k === i ? "on" : "")));
+  const fake = () => $("span", "", b.title), cover = link($("a", "cover"), b.url);
+  cover.setAttribute("aria-label", b.title);
+  if (b.cover) { const im = $("img"); im.alt = ""; im.onerror = () => im.replaceWith(fake()); im.src = b.cover; cover.append(im); } else cover.append(fake());
+  const prev = btn("nav", LEFT, "이전 책", () => drawNow(books, i - 1)), next = btn("nav", RIGHT, "다음 책", () => drawNow(books, i + 1));
+  prev.disabled = i === 0; next.disabled = i === books.length - 1;
+  if (books.length < 2) prev.style.visibility = next.style.visibility = "hidden";
+  box.append(dots, $("div", "stage", prev, cover, next), $("div", "what", $("b", "", b.title), $("span", "", b.author || "")));
+  const total = +b.pages || 0, read = Math.max(0, +b.readPages || 0), pct = total ? Math.min(100, Math.round(read / total * 100)) : 0;
+  const fill = $("i"); fill.style.width = pct + "%";
+  box.append($("div", "bar", fill), $("div", "under", $("span", "", total ? `${read} / ${total}p` : `${read}p`), $("span", "", total ? pct + "%" : "")));
+}
+
+function drawWish(books) {
+  at("wish").replaceChildren(head("wishlist", true));
+  if (!books.length) return at("wish").append($("p", "empty", "Date가 비어 있는 책이 여기에 보여요"));
+  const ul = $("ul", "list"); ul.tabIndex = 0; ul.setAttribute("aria-label", "wishlist");
+  for (const b of books) ul.append($("li", "", link($("a", "", $("b", "", b.title), b.author ? $("span", "", b.author) : null), b.url)));
+  at("wish").append(ul);
+}
+
+function drawYear(books, now) {
+  const pct = Math.round(books.length / GOAL * 100), fill = $("i"); fill.style.width = Math.min(100, pct) + "%";
+  const month = (b) => b.finished.slice(5, 7), m = most(books.map(month)), t = most(books.map((b) => b.type));
+  const pages = books.reduce((n, b) => n + (+b.pages || 0), 0), dl = $("dl");
+  const row = (name, val, tail) => dl.append($("dt", "", name), $("dd", "", $("b", "", String(val)), tail || ""));
+  row("읽은 페이지", pages.toLocaleString(), "p");
+  row("가장 많이 읽은 달", m ? +m[0] + "월" : "—", m && ` · ${m[1]}권`);
+  row("이번 달", books.filter((b) => +month(b) === now.getMonth() + 1).length, "권");
+  row("가장 많이 읽은 분야", t ? t[0] : "—", t && ` · ${t[1]}권`);
+  at("year").replaceChildren(head("this year"),
+    $("div", "goal", $("span", "", $("b", "", String(books.length)), `/ ${GOAL}권`), $("span", "", pct + "%")), $("div", "bar", fill), dl);
+}
+
+const now = new Date(), Y = String(now.getFullYear());
+at("title").textContent = document.title = TITLE;
+at("in").textContent = "in " + Y;
+fetch("books.json", { cache: "no-store" }).then((r) => r.json()).then(({ books = [] }) => {
+  const quotes = books.flatMap(quotesOf);
+  drawQuote(quotes, Math.floor(Math.random() * quotes.length));
+  drawNow(books.filter((b) => b.reading), 0);
+  drawWish(books.filter((b) => !b.reading && !b.done && (b.planned || !b.finished)).reverse()); // 최근에 추가한 책부터
+  drawYear(books.filter((b) => !b.reading && !b.planned && (b.finished || "").startsWith(Y)), now);
+}).catch(() => at("quote").replaceChildren($("p", "empty", "책 목록을 불러오지 못했어요.")));
+</script>
+</body>
+</html>
